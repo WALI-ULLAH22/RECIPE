@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gourmet Bites | Chef's Secret Recipes</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #fcfbfa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* --- Header / Navigation --- */
+        header {
+            background: #fff;
+            padding: 20px 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #ff5e3a;
+            text-decoration: none;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #555;
+            margin-left: 25px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #ff5e3a;
+        }
+
+        /* --- Hero Section with Local HTML5 Video --- */
+        .hero {
+            position: relative;
+            height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            color: #fff;
+            text-align: center;
+        }
+
+        .hero-video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            z-index: -2;
+            transform: translate(-50%, -50%);
+            object-fit: cover;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: -1;
+        }
+
+        .hero-content h1 {
+            font-size: 45px;
+            margin-bottom: 10px;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            font-weight: 300;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+        }
+
+        /* --- Main Content Section --- */
+        .main-container {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            font-size: 32px;
+            text-align: center;
+            margin-bottom: 40px;
+            color: #222;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: #ff5e3a;
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* --- Recipe Grid (Video + Details Layout) --- */
+        .recipe-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 50px;
+            margin-bottom: 60px;
+        }
+
+        .recipe-card {
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+            display: flex;
+            flex-direction: column;
+        }
+
+        @media(min-width: 768px) {
+            .recipe-card {
+                flex-direction: row;
+            }
+            .video-wrapper, .info-wrapper {
+                flex: 1;
+            }
+        }
+
+        /* Video Showcase Area */
+        .video-wrapper {
+            position: relative;
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .video-wrapper video {
+            width: 100%;
+            height: 100%;
+            max-height: 400px;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Details / Instructions Area */
+        .info-wrapper {
+            padding: 40px;
+        }
+
+        .recipe-tag {
+            background: #ffebe7;
+            color: #ff5e3a;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .info-wrapper h3 {
+            font-size: 26px;
+            margin-bottom: 15px;
+            color: #111;
+        }
+
+        .meta-info {
+            display: flex;
+            gap: 20px;
+            font-size: 14px;
+            color: #777;
+            margin-bottom: 25px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 15px;
+        }
+
+        .ingredients h4, .steps h4 {
+            font-size: 16px;
+            color: #ff5e3a;
+            margin-bottom: 10px;
+        }
+
+        .ingredients ul {
+            list-style-type: square;
+            padding-left: 20px;
+            margin-bottom: 25px;
+            color: #555;
+        }
+
+        /* --- Iframe Embedding Masterclass Section --- */
+        .masterclass-section {
+            background: #f0f4f8;
+            padding: 50px 40px;
+            border-radius: 16px;
+            margin-bottom: 60px;
+        }
+
+        .iframe-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+            height: 0;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        .iframe-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* --- Footer & Map Layout --- */
+        footer {
+            background: #111;
+            color: #aaa;
+            padding: 40px 10% 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        @media(min-width: 768px) {
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .footer-about h3 {
+            color: #fff;
+            margin-bottom: 15px;
+        }
+
+        .map-wrapper {
+            border-radius: 8px;
+            overflow: hidden;
+            height: 200px;
+        }
+
+        .map-wrapper iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .copyright {
+            text-align: center;
+            border-top: 1px solid #222;
+            padding-top: 20px;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo">🍳 Gourmet Bites</a>
+        <nav>
+            <a href="#recipes">Recipes</a>
+            <a href="#masterclass">Live Masterclass</a>
+            <a href="#visit">Visit Us</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <video class="hero-video" autoplay loop muted playsinline>
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-frying-diced-vegetables-in-a-pan-40542-large.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>Master the Art of Cooking</h1>
+            <p>Watch step-by-step video instructions for stunning culinary results.</p>
+        </div>
+    </section>
+
+    <div class="main-container">
+
+        <h2 id="recipes" class="section-title">Featured Recipe</h2>
+        
+        <div class="recipe-grid">
+            <div class="recipe-card">
+                <div class="video-wrapper">
+                    <video controls poster="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=800&q=80">
+                        <source src="https://assets.mixkit.co/videos/preview/mixkit-cooking-fresh-italian-pasta-40540-large.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+                <div class="info-wrapper">
+                    <span class="recipe-tag">Italian Cuisine</span>
+                    <h3>Artisan Homemade Tomato Pasta</h3>
+                    <div class="meta-info">
+                        <span>⏱ Prep Time: 15 mins</span>
+                        <span>🔥 Cook Time: 20 mins</span>
+                    </div>
+                    <div class="ingredients">
+                        <h4>Ingredients Needed:</h4>
+                        <ul>
+                            <li>200g Fresh Italian Durum Wheat Pasta</li>
+                            <li>4 Whole Ripe San Marzano Tomatoes</li>
+                            <li>3 Cloves of fresh Garlic (finely sliced)</li>
+                            <li>Extra Virgin Olive Oil & Fresh Basil Leaves</li>
+                        </ul>
+                    </div>
+                    <div class="steps">
+                        <h4>Quick Instruction Note:</h4>
+                        <p>Boil the pasta till al-dente. Meanwhile, sizzle garlic in olive oil, toss in crushed tomatoes, let it simmer down, mix in your pasta, and finish off with dynamic drops of raw olive oil and aromatic basil layers.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h2 id="masterclass" class="section-title">International Masterclass Channel</h2>
+        <div class="masterclass-section">
+            <p style="text-align: center; margin-bottom: 25px; color:#555;">Can't get enough? Stream global community cooking methods embedded directly into our system via streaming services.</p>
+            <div class="iframe-container">
+                <iframe 
+                    src="https://www.youtube.com/embed/yvD9w-WvIas" 
+                    title="YouTube video player" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+
+    </div>
+
+    <footer id="visit">
+        <div class="footer-grid">
+            <div class="footer-about">
+                <h3>Gourmet Bites HQ</h3>
+                <p>Bringing premium, accessible dynamic recipes directly to aspiring cooks. Follow our guides via interactive maps or video systems to learn more.</p>
+                <p style="margin-top: 15px; color: #ff5e3a;">📧 contact@gourmetbites.com</p>
+            </div>
+            <div class="map-wrapper">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3620.3563914436733!2d67.02244587604313!3d24.81745434751433!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3eb33de77663cb6f%3A0x868fa3ee54cb6a3a!2sDesi%20Dera!5e0!3m2!1sen!2s!4v1714571000000!5m2!1sen!2s" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2026 Gourmet Bites. All culinary media reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
